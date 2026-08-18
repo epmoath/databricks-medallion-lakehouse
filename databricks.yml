@@ -1,0 +1,16 @@
+bundle:
+  name: medallion-lakehouse
+resources:
+  pipelines:
+    healthcare_medallion:
+      name: portfolio-healthcare-medallion
+      catalog: portfolio
+      target: healthcare
+      libraries:
+        - file: ./pipelines/dlt_pipeline.py
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
